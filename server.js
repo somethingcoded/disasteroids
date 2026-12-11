@@ -2,29 +2,30 @@ var http = require('http'),
     conf = require('./conf.js'),
     express = require('express'),
     _ = require('underscore'),
-    sio = require('socket.io'),
+    { Server } = require('socket.io'),
     Box2D = require('./lib/box2d.js'),
     entities = require('./lib/entities.js');
 
 var app = express();
 var server = http.createServer(app);
 
-app.configure(function() {
-  app.set('views', __dirname + '/templates/');
-  app.engine('html', require('ejs').renderFile);
-  app.use(express.errorHandler());
-  app.use('/media', express.static(__dirname + '/media'));
-  // app.use('/', express.static(__dirname + '/templates/'))
-  app.use(app.router);
+app.set('views', __dirname + '/templates/');
+app.engine('html', require('ejs').renderFile);
+app.use('/media', express.static(__dirname + '/media'));
+
+app.get('/healthz', function(req, res) {
+  res.type('text').send('ok ' + world.players.length + ' players\n');
 });
 
-app.get('*', function(req, res, next) {
+app.use(function(req, res) {
   res.render('layout.html');
 });
 
-server.listen(conf.port);
+var io = new Server(server);
 
-console.log('Server running at http://localhost:' + conf.port);
+server.listen(conf.port, conf.host);
+
+console.log('Server running at http://' + conf.host + ':' + conf.port);
 
 //--- Extend Array Obj ---
 
@@ -345,13 +346,6 @@ setInterval(function() {
 }, 1000/world.FPS);
 
 //--- Message Handling ---
-
-var io = sio.listen(server);
-
-app.configure('production', function() {
-  io.set('log level', 1);
-});
-io.set('log level', 1);
 
 io.sockets.on('connection', function(socket) {
   io.sockets.emit('news', 'someone connected');

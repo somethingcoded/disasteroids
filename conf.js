@@ -1,3 +1,4 @@
 module.exports = {
-  port: 8087
+  port: Number(process.env.PORT) || 8087,
+  host: process.env.HOST || '127.0.0.1'
 }

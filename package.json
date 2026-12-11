@@ -1,28 +1,19 @@
 {
-  "name": "nko3-somethingcoded",
-  "version": "0.0.0-27",
-  "description": "SomethingCoded",
-  "domains": [
-    "disasteroids.com",
-    "www.disasteroids.com"
-  ],
+  "name": "disasteroids",
+  "version": "1.0.0",
+  "description": "Disasteroids: multiplayer orbital physics shooter (Node Knockout 2012)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git@github.com:nko3/somethingcoded.git"
-  },
   "dependencies": {
-    "express": "~3.0.2",
-    "underscore": "~1.4.2",
-    "socket.io": "~0.9.11",
-    "ejs": "~0.8.3",
-    "node-uuid": "~1.4.0"
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1",
+    "underscore": "^1.13.7"
   },
   "engines": {
-    "node": "0.8.x"
+    "node": ">=20"
   },
-  "subdomain": "somethingcoded.nko3"
+  "private": true
 }
